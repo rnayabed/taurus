@@ -386,6 +386,8 @@ void pwmc_register_isr(UC pwmc_ch_number,void (*pwmc_isr)())
 	else if(pwmc_ch_number == 7)
 		irq_no = 31;
 #endif
+	else
+		return;
 	interrupt_enable(irq_no);		//Enable interrupt in controller.
     	irq_register_handler(irq_no, pwmc_isr);
 }
