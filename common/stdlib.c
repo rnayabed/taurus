@@ -375,7 +375,7 @@ asm volatile("mv a5,%0\n\t"
 	//"addi a5,a5,-1\n\t"
 	//"bnez a5,cycle_loop\n\t"
 	"final:\n\t"
-	: : "r"(delay) : "a5" );
+	: : "r"(delay) : "a4", "a5", "a6" );
 } 
 
 clock_t get_time()
