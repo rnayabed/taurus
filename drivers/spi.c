@@ -376,6 +376,8 @@ void spi_register_isr(UC spi_number, void (*spi_isr)()) {
 	else if (spi_number == 2)
 		irq_no = 23;
 #endif
+	else
+		return;
 	interrupt_enable(irq_no);		//Enable interrupt in controller.
 	irq_register_handler(irq_no, spi_isr);
 }
