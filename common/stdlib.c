@@ -315,7 +315,7 @@ int _usleep(unsigned int microsec)
         loop_count=((SYSTEM_FREQUENCY/3)*microsec);      
     
 
-        asm volatile("addi sp,sp,-8\n\t"
+        asm volatile("addi sp,sp,-16\n\t"
                  "sw a0,0(sp)\n\t"
                      "sw a1,4(sp)\n\t"
                  "la a0, loop_count\n\t"
@@ -326,7 +326,8 @@ int _usleep(unsigned int microsec)
 
                  "lw a0,0(sp)\n\t"
                  "lw a1,4(sp)\n\t"
-                 "addi sp,sp,8\n\t"); 
+                 "addi sp,sp,16\n\t");
+        return 0;
 }
 /**
 @fn int udelay(unsigned int count)
